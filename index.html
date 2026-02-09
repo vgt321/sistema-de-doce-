@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doceria do MasterChef - Sistema de Gestão</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="C:\Users\vyctor torres\Downloads\logo_1.jpeg"Logo Doceria do MasterChef" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Doceria do MasterChef</h1>
+                        <p class="subtitle">Sistema de Gestão Completo</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <span class="stat-label">Total de Sabores</span>
+                    <span class="stat-value" id="totalSabores">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Estoque Total</span>
+                    <span class="stat-value" id="estoqueTotal">0</span>
+                </div>
+                <div class="stat-card success">
+                    <span class="stat-label">Lucro Total</span>
+                    <span class="stat-value" id="lucroTotal">R$ 0,00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="estoque">
+                📦 Estoque
+            </button>
+            <button class="tab-btn" data-tab="vendas">
+                💰 Vendas
+            </button>
+            <button class="tab-btn" data-tab="relatorios">
+                📊 Relatórios
+            </button>
+            <button class="tab-btn" data-tab="configuracoes">
+                ⚙️ Configurações
+            </button>
+        </nav>
+
+        <!-- Tab: Estoque -->
+        <div class="tab-content active" id="estoque">
+            <div class="section-header">
+                <h2>Gerenciamento de Estoque</h2>
+                <button class="btn btn-primary" id="btnAdicionarSabor">
+                    ➕ Adicionar Sabor
+                </button>
+            </div>
+
+            <div class="filter-section">
+                <input type="text" id="searchSabor" class="search-input" placeholder="🔍 Buscar sabor...">
+                <select id="filterCategoria" class="filter-select">
+                    <option value="">Todas as Categorias</option>
+                    <option value="Dindin">Dindin</option>
+                    <option value="Geladinho">Geladinho</option>
+                    <option value="Picolé">Picolé</option>
+                    <option value="Sorvete">Sorvete</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sabor</th>
+                            <th>Categoria</th>
+                            <th>Quantidade</th>
+                            <th>Preço Custo</th>
+                            <th>Preço Venda</th>
+                            <th>Margem</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaEstoque">
+                        <!-- Dados preenchidos pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab: Vendas -->
+        <div class="tab-content" id="vendas">
+            <div class="section-header">
+                <h2>Registrar Venda</h2>
+            </div>
+
+            <div class="venda-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Sabor</label>
+                        <select id="vendaSabor" class="form-control">
+                            <option value="">Selecione um sabor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantidade</label>
+                        <input type="number" id="vendaQuantidade" class="form-control" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Valor Total</label>
+                        <input type="text" id="vendaValor" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-success btn-block" id="btnRegistrarVenda">
+                            ✓ Registrar Venda
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 40px;">
+                <h2>Histórico de Vendas</h2>
+                <div class="date-filter">
+                    <input type="date" id="dataInicio" class="form-control">
+                    <span>até</span>
+                    <input type="date" id="dataFim" class="form-control">
+                    <button class="btn btn-secondary" id="btnFiltrarVendas">Filtrar</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Sabor</th>
+                            <th>Quantidade</th>
+                            <th>Valor Total</th>
+                            <th>Lucro</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaVendas">
+                        <!-- Dados preenchidos pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab: Relatórios -->
+        <div class="tab-content" id="relatorios">
+            <div class="section-header">
+                <h2>Relatórios e Análises</h2>
+            </div>
+
+            <div class="relatorio-grid">
+                <div class="relatorio-card">
+                    <h3>📈 Resumo Financeiro</h3>
+                    <div class="relatorio-item">
+                        <span>Receita Total:</span>
+                        <strong id="relatorioReceita">R$ 0,00</strong>
+                    </div>
+                    <div class="relatorio-item">
+                        <span>Custo Total:</span>
+                        <strong id="relatorioCusto">R$ 0,00</strong>
+                    </div>
+                    <div class="relatorio-item success">
+                        <span>Lucro Total:</span>
+                        <strong id="relatorioLucro">R$ 0,00</strong>
+                    </div>
+                    <div class="relatorio-item">
+                        <span>Margem Média:</span>
+                        <strong id="relatorioMargem">0%</strong>
+                    </div>
+                </div>
+
+                <div class="relatorio-card">
+                    <h3>🏆 Top 5 Sabores Mais Vendidos</h3>
+                    <div id="topSabores" class="top-list">
+                        <!-- Preenchido pelo JavaScript -->
+                    </div>
+                </div>
+
+                <div class="relatorio-card">
+                    <h3>⚠️ Estoque Baixo</h3>
+                    <div id="estoqueBaixo" class="alerta-list">
+                        <!-- Preenchido pelo JavaScript -->
+                    </div>
+                </div>
+
+                <div class="relatorio-card">
+                    <h3>📊 Vendas por Categoria</h3>
+                    <div id="vendasCategoria" class="categoria-list">
+                        <!-- Preenchido pelo JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Configurações -->
+        <div class="tab-content" id="configuracoes">
+            <div class="section-header">
+                <h2>Configurações do Sistema</h2>
+            </div>
+
+            <div class="config-section">
+                <h3>🔔 Alertas de Estoque</h3>
+                <div class="form-group">
+                    <label>Quantidade mínima para alerta</label>
+                    <input type="number" id="configEstoqueMinimo" class="form-control" value="10">
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h3>💾 Gerenciamento de Dados</h3>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="btnExportarDados">
+                        📥 Exportar Dados (JSON)
+                    </button>
+                    <button class="btn btn-secondary" id="btnImportarDados">
+                        📤 Importar Dados
+                    </button>
+                    <button class="btn btn-danger" id="btnLimparDados">
+                        🗑️ Limpar Todos os Dados
+                    </button>
+                </div>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+            </div>
+
+            <div class="config-section">
+                <h3>ℹ️ Informações do Sistema</h3>
+                <p>Sistema de Gestão - Doceria do MasterChef</p>
+                <p>Versão: 1.0.0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar/Editar Sabor -->
+    <div class="modal" id="modalSabor">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Adicionar Sabor</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="formSabor">
+                    <div class="form-group">
+                        <label>Nome do Sabor *</label>
+                        <input type="text" id="saborNome" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoria *</label>
+                        <select id="saborCategoria" class="form-control" required>
+                            <option value="">Selecione...</option>
+                            <option value="Dindin">Dindin</option>
+                            <option value="Picolé">Picolé</option>
+                            <option value="Sorvete">Sorvete</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantidade em Estoque *</label>
+                        <input type="number" id="saborQuantidade" class="form-control" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preço de Custo (R$) *</label>
+                        <input type="number" id="saborCusto" class="form-control" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preço de Venda (R$) *</label>
+                        <input type="number" id="saborVenda" class="form-control" step="0.01" min="0" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btnCancelar">Cancelar</button>
+                <button class="btn btn-primary" id="btnSalvarSabor">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
